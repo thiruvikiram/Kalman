@@ -6,7 +6,7 @@ A seminar project from my master's in Sensor Systems at Hochschule Karlsruhe. MA
 
 ## How it works
 
-1. Load the video and save its frames (65 frames).
+1. Load the video and save every second frame. The first 65 positions are analysed.
 2. Find the object: compare each frame with the first frame (background) and take the centre of the largest changed area. Random noise (15 · randn pixels) is added to this position, to act like a noisy sensor.
 3. Kalman filter with a constant velocity model: **predict** the next position, then **correct** it with the measured position.
 4. Plot measured and estimated position, and the difference between them.
@@ -29,7 +29,7 @@ A seminar project from my master's in Sensor Systems at Hochschule Karlsruhe. MA
 
 At frame 25 the detected position jumps to another place in the picture. The largest difference in x is about 144 pixels for setting 1, 172 for setting 2 and 26 for setting 3.
 
-A small difference does not mean a better filter. Setting 3 is close to the measurement because it trusts it, so it also follows measurement errors. The true position was not known, so the real accuracy was not measured.
+A small difference does not mean a better filter. Setting 3 is close to the measurement because it trusts it, so it also follows measurement errors. The filter was compared with the noisy position, not with the true one, so the real accuracy was not measured.
 
 In the position plots of settings 1 and 2, the names "measured" and "predicted" are swapped in the legend. The line that jumps at once at frame 25 is the measurement, the slower one is the filter.
 
